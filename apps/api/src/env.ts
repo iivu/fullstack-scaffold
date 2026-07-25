@@ -9,6 +9,10 @@ const appEnvSchema = z.object({
 
 export type AppEnv = z.infer<typeof appEnvSchema>;
 
-const parsedAppEnv = appEnvSchema.parse(Object.fromEntries(Object.keys(appEnvSchema.shape).map((key) => [key, process.env[key]])));
-
-export const appEnv = Object.freeze(parsedAppEnv);
+export const appEnv = Object.freeze(
+  appEnvSchema.parse(
+    Object.fromEntries(
+      Object.keys(appEnvSchema.shape).map(key => [key, process.env[key]]),
+    ),
+  ),
+);
