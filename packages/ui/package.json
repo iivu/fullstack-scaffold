@@ -12,8 +12,11 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "check-write": "biome check --write",
-    "check": "biome check"
+    "checkwrite": "biome check --write",
+    "check": "biome check",
+    "format": "biome format",
+    "lint": "biome lint",
+    "typecheck": "tsc --noEmit"
   },
   "private": "true",
   "author": "leozhang621@gmail.com",
